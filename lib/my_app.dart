@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pokemon_sleep_portal/constants/text_theme.dart';
 import 'package:pokemon_sleep_portal/constants/theme.dart';
-import 'package:pokemon_sleep_portal/pages/home_page.dart';
+import 'package:pokemon_sleep_portal/router/router.dart';
 
 class MyApp extends StatefulWidget {
   const MyApp({super.key});
@@ -20,10 +20,12 @@ class _MyAppState extends State<MyApp> {
     );
     final theme = MaterialTheme(textTheme);
 
-    return MaterialApp(
+    return MaterialApp.router(
       theme: theme.light(),
       darkTheme: theme.dark(),
-      home: HomePage(),
+      routerDelegate: router.routerDelegate,
+      routeInformationParser: router.routeInformationParser,
+      routeInformationProvider: router.routeInformationProvider,
     );
   }
 }
